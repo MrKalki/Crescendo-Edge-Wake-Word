@@ -1,0 +1,77 @@
+menu "CRESCENDO hardware"
+
+config CRESCENDO_I2S_BCLK_GPIO
+    int "INMP441 BCLK/SCK GPIO"
+    default 4
+
+config CRESCENDO_I2S_WS_GPIO
+    int "INMP441 WS/LRCLK GPIO"
+    default 5
+
+config CRESCENDO_I2S_DIN_GPIO
+    int "INMP441 SD/DOUT GPIO"
+    default 6
+
+choice CRESCENDO_MIC_CHANNEL
+    prompt "INMP441 L/R selection"
+    default CRESCENDO_MIC_RIGHT
+
+config CRESCENDO_MIC_LEFT
+    bool "Left channel (L/R tied to GND)"
+
+config CRESCENDO_MIC_RIGHT
+    bool "Right channel (L/R tied to 3V3)"
+endchoice
+
+config CRESCENDO_WAKE_GPIO
+    int "Optional wake output GPIO (-1 disables)"
+    range -1 48
+    default -1
+
+config CRESCENDO_BUZZER_GPIO
+    int "Passive buzzer signal GPIO (-1 disables)"
+    range -1 48
+    default 7
+    help
+        Connect the signal pin of a 3.3 V passive buzzer module here. The
+        firmware emits one short tone only after the laptop acknowledges the
+        post-wake ASR session. GPIO 7 is the packaged default.
+
+config CRESCENDO_FEEDBACK_TONES
+    bool "Enable ASR-ready tone"
+    default y
+
+config CRESCENDO_WIFI_SSID
+    string "Wi-Fi SSID"
+    default ""
+
+config CRESCENDO_WIFI_PASSWORD
+    string "Wi-Fi password"
+    default ""
+
+config CRESCENDO_ASR_HOST
+    string "Laptop ASR server IPv4 address or hostname"
+    default ""
+
+config CRESCENDO_ASR_PORT
+    int "Laptop ASR server TCP port"
+    range 1024 65535
+    default 8765
+
+config CRESCENDO_DIAGNOSTIC_LOGS
+    bool "Print detailed CPU, RAM and fusion diagnostics"
+    default n
+    help
+        Leave disabled for the clean LISTENING/CLAIM/VERIFYING/ACCEPTED/
+        REJECTED console. Enable only while collecting engineering metrics.
+
+config CRESCENDO_SIH_RESOURCE_METRICS
+    bool "Emit verifier-compatible whole-chip CPU and total RAM telemetry"
+    default y
+    select FREERTOS_GENERATE_RUN_TIME_STATS
+    help
+        Adds an independent 1 Hz resource task. Counts internal heap, PSRAM,
+        linked DRAM/IRAM/RTC usage, and allocated task stacks without adding
+        stacks a second time. The CPU measurement uses the ESP timer runtime counters.
+
+endmenu
