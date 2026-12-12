@@ -1,8 +1,8 @@
 # Crescendo
 
-Crescendo is an ESP32-S3 voice activator built by Team IDK for Smart India Hackathon problem SIH26172. The device verifies the word **Crescendo** locally, then opens a command session with a remote speech recognizer.
+[View the SIH presentation](CRESCENDO-SIH-Presentation.pdf)
 
-[View the SIH presentation](docs/CRESCENDO-SIH-Presentation.pdf)
+Crescendo is an ESP32-S3 voice activator built by Team IDK for Smart India Hackathon problem SIH26172. The device verifies the word **Crescendo** locally, then opens a command session with a remote speech recognizer.
 
 ## How it works
 
