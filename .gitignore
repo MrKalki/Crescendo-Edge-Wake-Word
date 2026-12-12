@@ -1,0 +1,6 @@
+esp32/build/
+esp32/sdkconfig
+esp32/sdkconfig.old
+.wifi_asr_venv/
+wifi_asr_sessions/
+__pycache__/
